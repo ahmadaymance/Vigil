@@ -27,7 +27,7 @@ export function CommandCentre() {
     <div className="command-hero">
       <div className="command-intro">
         <div className="eyebrow"><Radio size={14}/> IoTGuard operations</div>
-        <h1>Command <span>Centre</span></h1>
+        <div className="page-title-mask"><h1>Command <span>Centre</span></h1></div>
         <p>Monitor your edge fleet, follow unusual traffic, and investigate IoTGuard detections as they arrive.</p>
         <div className="command-links">
           <Link className="button primary" href="/incidents">Review incidents <ArrowUpRight size={15}/></Link>

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ScanLine } from "lucide-react";
-import { MotionConfig, motion } from "motion/react";
+import { MotionConfig } from "motion/react";
 import { useTelemetry } from "./telemetry";
 import { Live } from "./ui";
 import { OperatorTools } from "./operator-tools";
@@ -35,7 +35,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
         </div>
       </header>
       <main id="main" tabIndex={-1}>
-        <motion.div key={pathname} initial={{ opacity: 0, y: 9 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .38, ease: [.22,1,.36,1] }}>{children}</motion.div>
+        <div key={pathname} className="route-content">{children}</div>
       </main>
       <footer className="site-foot"><span>Vigil / IoTGuard</span><span>{demo ? "Synthetic telemetry" : "IoTGuard telemetry"} • UTC</span></footer>
     </div>

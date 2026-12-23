@@ -10,7 +10,16 @@ export function Badge({ value }: { value: Severity | IncidentStatus | DeviceStat
 }
 
 export function PageHeading({ title, description, children }: { title: string; description: string; children?: React.ReactNode }) {
-  return <div className="page-heading"><div><div className="eyebrow"><Radio size={14} /> IoTGuard Operations</div><h1>{title}</h1><p>{description}</p></div>{children && <div className="heading-actions">{children}</div>}</div>;
+  return <header className="page-heading">
+    <div className="page-heading-title">
+      <div className="eyebrow"><Radio size={14} /> IoTGuard operations</div>
+      <div className="page-title-mask"><h1>{title}</h1></div>
+    </div>
+    <div className="page-heading-detail">
+      <p>{description}</p>
+      {children && <div className="heading-actions">{children}</div>}
+    </div>
+  </header>;
 }
 
 export function Panel({ title, subtitle, icon, action, className = "", children }: {
