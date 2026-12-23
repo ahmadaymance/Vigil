@@ -18,7 +18,9 @@ export const futureNavigation = {
 const navigation = [
   { href: "/", label: "Command Centre", icon: Activity },
   futureNavigation.topology,
+  futureNavigation.incidents,
   futureNavigation.devices,
+  futureNavigation.feed,
 ];
 
 export function Shell({ children }: { children: React.ReactNode }) {

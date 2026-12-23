@@ -26,8 +26,8 @@ export function CommandCentre() {
     <div className="dashboard-grid">
       <Traffic points={traffic}/>
       <Panel title="Threat map" subtitle="Reported origins in the simulation" icon={<Globe2 size={18}/>} action={<span className="softtag">{new Set(open.map(i => i.origin)).size} origins</span>}><ThreatMap incidents={open}/></Panel>
-      <Panel title="Latest incidents" subtitle="Detections ranked by recency" icon={<ShieldAlert size={18}/>} action={<span className="softtag">{open.length} active</span>}>
-        <ul className="activity-list">{incidents.slice(0,4).map(incident => <li key={incident.id}><span className={`row-symbol ${incident.severity}`}><ShieldAlert size={16}/></span><span className="row-text"><strong>{incident.title}</strong><small>{devices.find(d => d.id === incident.deviceId)?.name} <span>·</span> {elapsed(incident.time,time)}</small></span><Badge value={incident.severity}/></li>)}</ul>
+      <Panel title="Latest incidents" subtitle="Detections ranked by recency" icon={<ShieldAlert size={18}/>} action={<Link className="text-button" href="/incidents">View all <ArrowUpRight size={13}/></Link>}>
+        <ul className="activity-list">{incidents.slice(0,4).map(incident => <li key={incident.id}><Link className="activity-link" href={`/incidents?incident=${incident.id}`}><span className={`row-symbol ${incident.severity}`}><ShieldAlert size={16}/></span><span className="row-text"><strong>{incident.title}</strong><small>{devices.find(d => d.id === incident.deviceId)?.name} <span>·</span> {elapsed(incident.time,time)}</small></span><Badge value={incident.severity}/></Link></li>)}</ul>
       </Panel>
       <Panel title="Device health" subtitle="Segment status across the edge fleet" icon={<Activity size={18}/>}>
         <ul className="activity-list">{(["online", "at-risk", "offline"] as const).map(status => {
