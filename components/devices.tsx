@@ -24,7 +24,7 @@ function Inventory() {
     <div className="filter-bar panel">
       <label className="field-search"><Search size={16}/><input aria-label="Find devices" placeholder="Search hostname, IP or MAC" value={query} onChange={event => setQuery(event.target.value)}/></label>
       <select aria-label="Device status" value={status} onChange={event => setStatus(event.target.value)}><option value="all">All statuses</option><option value="online">Online</option><option value="at-risk">At risk</option><option value="offline">Offline</option></select>
-      <span className="result-count mono">{filtered.length} devices</span>
+      <span className="result-count mono">{filtered.length} {filtered.length === 1 ? "device" : "devices"}</span>
       <div className="segments" aria-label="Device layout"><button aria-label="Grid view" aria-pressed={layout === "grid"} onClick={() => setLayout("grid")}><Grid2X2 size={16}/></button><button aria-label="List view" aria-pressed={layout === "list"} onClick={() => setLayout("list")}><List size={17}/></button></div>
     </div>
     {!filtered.length ? <p className="panel empty">No devices match these filters.</p> : layout === "grid" ?

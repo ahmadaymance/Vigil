@@ -7,12 +7,15 @@ const catalog = {
   "Brute force": { title: "Repeated authentication failures", severity: "high", origin: "Dallas", summary: "Repeated failed authentication events on the same device exceeded its baseline.", features: ["Failed logins", "Attempt frequency", "Source reuse", "Session duration"] },
   "IoT anomaly": { title: "Unusual device beaconing", severity: "medium", origin: "São Paulo", summary: "A device began making periodic outbound connections outside its established traffic profile.", features: ["Interval regularity", "New destinations", "Outbound bytes", "Packet size"] },
 } satisfies Record<Scenario, {title: string; severity: Severity; origin: string; summary: string; features: string[]}>;
+const coordinates: Record<Scenario, [number,number]> = {
+  "Port scan": [8.68,50.11], "DDoS": [103.82,1.35], "Brute force": [-96.8,32.8], "IoT anomaly": [-46.63,-23.55],
+};
 
 export function makeIncident(type: Scenario, deviceId: string, time: number, id: number): Incident {
   const row = catalog[type];
   return {
     id: `VGL-${id}`, title: row.title, type, deviceId, severity: row.severity, status: "open", time,
-    origin: row.origin, summary: row.summary, confidence: type === "IoT anomaly" ? 84 : type === "DDoS" ? 99 : 96,
+    origin: row.origin, coordinates: coordinates[type], summary: row.summary, confidence: type === "IoT anomaly" ? 84 : type === "DDoS" ? 99 : 96,
     features: row.features.map((name, i) => ({ name, value: [0.42, 0.26, 0.15, -0.09][i] })),
     timeline: [{ time: time - 1200, text: "Synthetic telemetry observed by edge sensor" }, { time, text: "IoTGuard correlated signals and opened an incident" }],
   };
@@ -47,8 +50,14 @@ export function initialSnapshot(time = seedTime): Snapshot {
     { ...makeIncident("Brute force", "ap", time - 1890000, 1039), status: "resolved" as const },
   ];
   return {
-    time, devices, incidents,
-    traffic: wave.map((inbound, i) => ({ time: time - (wave.length - i - 1) * 40000, inbound, outbound: Math.round(inbound * 0.34 + Math.cos(i * 0.9) * 7) })),
+    time, devices, incidents, sensor: [32.85,39.93],
+    links: devices.filter(device => device.id !== "edge").map(device => ({ source:"edge", target:device.id })),
+    traffic: Array.from({ length: 564 }, (_, i) => {
+      const position = i * (wave.length - 1) / 563;
+      const index = Math.floor(position);
+      const inbound = Math.round(wave[index] + ((wave[index + 1] ?? wave[index]) - wave[index]) * (position - index));
+      return { time: time - (563 - i) * 3200, inbound, outbound: Math.round(inbound * .34 + Math.cos(position * .9) * 7) };
+    }),
     logs: incidents.map(incident => ({ id: incident.id, time: incident.time, source: "IoTGuard", severity: incident.severity, message: incident.title })),
   };
 }

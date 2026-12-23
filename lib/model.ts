@@ -11,6 +11,7 @@ export type Device = {
 export type Incident = {
   id: string; title: string; type: Scenario; deviceId: string; severity: Severity;
   status: IncidentStatus; time: number; origin: string; confidence: number; summary: string;
+  coordinates?: [longitude: number, latitude: number];
   features: { name: string; value: number }[];
   timeline: { time: number; text: string }[];
 };
@@ -19,4 +20,6 @@ export type Log = {
 };
 export type Snapshot = {
   time: number; devices: Device[]; incidents: Incident[]; traffic: Point[]; logs: Log[];
+  links: { source: string; target: string }[];
+  sensor?: [longitude: number, latitude: number];
 };

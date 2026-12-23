@@ -12,13 +12,14 @@ import { useTelemetry } from "./telemetry";
 import { Badge, PageHeading } from "./ui";
 
 function exportReport(incident: Incident, device: string) {
+  const simulated = telemetry.mode === "demo";
   const content = [
-    `# ${incident.id} — ${incident.title}`, "", "Source: IoTGuard demo telemetry", "",
+    `# ${incident.id} — ${incident.title}`, "", `Source: IoTGuard ${simulated ? "demo" : "live"} telemetry`, "",
     `- Detected: ${new Date(incident.time).toISOString()}`, `- Device: ${device}`, `- Severity: ${incident.severity}`,
-    `- Status: ${incident.status}`, `- Type: ${incident.type}`, `- Simulated model confidence: ${incident.confidence}%`, "",
+    `- Status: ${incident.status}`, `- Type: ${incident.type}`, `- Model confidence: ${incident.confidence}%`, "",
     incident.summary, "", "## Timeline", "",
     ...incident.timeline.map(entry => `- ${new Date(entry.time).toISOString()} — ${entry.text}`), "",
-    "## Simulated SHAP contributions", "", ...incident.features.map(feature => `- ${feature.name}: ${feature.value}`), "",
+    `## ${simulated ? "Simulated " : ""}SHAP contributions`, "", ...incident.features.map(feature => `- ${feature.name}: ${feature.value}`), "",
   ].join("\n");
   const url = URL.createObjectURL(new Blob([content], { type: "text/markdown;charset=utf-8" }));
   const link = document.createElement("a");
@@ -53,7 +54,7 @@ function IncidentDetail({ incident, device, close }: { incident: Incident; devic
       <p className="action-notice" role="status">{notice}</p>
       <section className="incident-section"><h4>Timeline</h4><ol className="timeline">{incident.timeline.map(entry => <li key={entry.text}><time dateTime={new Date(entry.time).toISOString()}>{clock(entry.time)} UTC</time><span>{entry.text}</span></li>)}</ol></section>
       <section className="incident-section"><div className="shap-head"><h4>SHAP explanation</h4><span className="softtag">{incident.confidence}% confidence</span></div>
-        <p>Simulated feature contributions relative to the model baseline. Positive values raise the score.</p>
+        <p>{telemetry.mode === "demo" ? "Simulated feature" : "Feature"} contributions relative to the model baseline. Positive values raise the score.</p>
         <div className="shap-legend"><span>Lower risk</span><span>Higher risk</span></div>
         <ul className="shap-list">{incident.features.map(({ name, value }) => <li key={name}><span>{name}</span><div className="shap-track" aria-hidden="true"><i className={value < 0 ? "negative" : "positive"} style={{width:`${Math.min(Math.abs(value)*100,50)}%`}}/></div><strong className="mono">{value > 0 ? "+" : ""}{value.toFixed(2)}</strong></li>)}</ul>
       </section>

@@ -19,7 +19,7 @@ test("device search, status and list mode work on mobile", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/devices");
   await page.getByLabel("Device status").selectOption("offline");
-  await expect(page.getByText("1 devices")).toBeVisible();
+  await expect(page.getByText("1 device", { exact:true })).toBeVisible();
   await page.getByRole("button", { name: "List view" }).click();
   await expect(page.getByRole("table").getByText("Badge Reader 03")).toBeVisible();
   await page.getByLabel("Find devices").fill("no such device");

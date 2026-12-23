@@ -7,9 +7,10 @@ import { Badge, Live, PageHeading, Panel, Sparkline } from "./ui";
 import { Traffic } from "./traffic";
 import { ThreatMap } from "./threat-map";
 import { elapsed } from "@/lib/format";
+import { telemetry } from "@/lib/api";
 
 export function CommandCentre() {
-  const { incidents, devices, traffic, time } = useTelemetry();
+  const { incidents, devices, traffic, time, sensor } = useTelemetry();
   const open = incidents.filter(i => i.status !== "resolved");
   const online = devices.filter(d => d.status !== "offline").length;
   const latest = traffic.at(-1)!;
@@ -21,11 +22,13 @@ export function CommandCentre() {
     { label: "Network traffic", value: latest.inbound, unit: "Mbps", icon: AudioLines, detail: `${latest.outbound} Mbps outbound`, color: "cyan", values: traffic.map(p => p.inbound).slice(-20) },
   ];
   return <>
-    <PageHeading title="Command Centre" description="Network activity, device health and incidents in one view."><Live>Stream active</Live></PageHeading>
+    <PageHeading title="Command Centre" description="Network activity, device health and incidents in one view.">
+      <div className="command-scope"><div className="scope-dial" aria-hidden="true"><span/><i/><b/></div><Live>Stream active</Live></div>
+    </PageHeading>
     <div className="metric-grid">{cards.map(({ label, value, unit, icon: Icon, detail, color, values }) => <section className={`metric ${color}`} key={label}><div className="metric-label"><Icon size={16}/>{label}</div><div className="metric-value">{value}<small>{unit}</small></div><div className="metric-detail">{label === "Network traffic" ? <ArrowDownLeft size={13}/> : <i/>}{detail}</div><Sparkline values={values} className="metric-spark"/></section>)}</div>
     <div className="dashboard-grid">
       <Traffic points={traffic}/>
-      <Panel title="Threat map" subtitle="Reported origins in the simulation" icon={<Globe2 size={18}/>} action={<span className="softtag">{new Set(open.map(i => i.origin)).size} origins</span>}><ThreatMap incidents={open}/></Panel>
+      <Panel title="Threat map" subtitle={telemetry.mode === "demo" ? "Reported origins in the simulation" : "Reported incident origins"} icon={<Globe2 size={18}/>} action={<span className="softtag">{new Set(open.filter(i => i.coordinates).map(i => i.origin)).size} origins</span>}><ThreatMap incidents={open} sensor={sensor}/></Panel>
       <Panel title="Latest incidents" subtitle="Detections ranked by recency" icon={<ShieldAlert size={18}/>} action={<Link className="text-button" href="/incidents">View all <ArrowUpRight size={13}/></Link>}>
         <ul className="activity-list">{incidents.slice(0,4).map(incident => <li key={incident.id}><Link className="activity-link" href={`/incidents?incident=${incident.id}`}><span className={`row-symbol ${incident.severity}`}><ShieldAlert size={16}/></span><span className="row-text"><strong>{incident.title}</strong><small>{devices.find(d => d.id === incident.deviceId)?.name} <span>·</span> {elapsed(incident.time,time)}</small></span><Badge value={incident.severity}/></Link></li>)}</ul>
       </Panel>

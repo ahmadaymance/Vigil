@@ -18,7 +18,7 @@ export function Traffic({ points }: { points: Point[] }) {
       <AreaChart data={data} responsive style={{ width:"100%", height:"100%" }} margin={{ top: 8, right: 14, bottom: 1, left: 0 }}>
         <defs><linearGradient id="inbound-fill" x1="0" x2="0" y1="0" y2="1"><stop stopColor="var(--cyan)" stopOpacity=".28"/><stop offset="100%" stopColor="var(--cyan)" stopOpacity=".015"/></linearGradient></defs>
         <CartesianGrid vertical={false} stroke="var(--line)" strokeDasharray="3 4" />
-        <XAxis dataKey="time" tickFormatter={value => clock(value, false)} tickLine={false} axisLine={false} minTickGap={32} tick={{ fill:"var(--muted)", fontSize:10 }} />
+        <XAxis dataKey="time" type="number" scale="time" domain={[latest.time - minutes * 60000, latest.time]} allowDataOverflow tickFormatter={value => clock(value, false)} tickLine={false} axisLine={false} minTickGap={32} tick={{ fill:"var(--muted)", fontSize:10 }} />
         <YAxis width={36} tickCount={5} tickLine={false} axisLine={false} tick={{ fill:"var(--muted)", fontSize:10 }} />
         <Tooltip labelFormatter={value => typeof value === "number" ? `${clock(value)} UTC` : value} contentStyle={{ background:"var(--panel)", borderColor:"var(--line)", fontSize:12 }} />
         <Area type="linear" dataKey="inbound" name="Inbound Mbps" stroke="var(--cyan)" strokeWidth={2} fill="url(#inbound-fill)" isAnimationActive={false} />
