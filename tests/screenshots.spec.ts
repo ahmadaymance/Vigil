@@ -6,7 +6,7 @@ test("capture README screenshots", async ({ page }) => {
   await expect(page.locator(".recharts-area").first()).toBeVisible();
   await page.evaluate(() => document.fonts.ready.then(() => true));
   await page.screenshot({ path:"docs/screenshots/command-centre.jpg", type:"jpeg", quality:88, fullPage:true, animations:"disabled" });
-  await page.getByRole("link", { name:"Topology" }).click();
+  await page.getByRole("link", { name:"View topology" }).click();
   await expect(page.getByRole("heading", { name:"Network graph" })).toBeVisible();
   await page.screenshot({ path:"docs/screenshots/topology.jpg", type:"jpeg", quality:88, animations:"disabled" });
   await page.getByRole("link", { name:"Incidents" }).click();
