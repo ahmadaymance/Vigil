@@ -69,11 +69,16 @@ function IncidentTable() {
   const [type, setType] = useState("");
   const [device, setDevice] = useState("");
   const [status, setStatus] = useState("");
+  const [previewId, setPreviewId] = useState<string>();
   const selected = incidents.find(item => item.id === params.get("incident"));
   const filtered = incidents.filter(item => (!severity || item.severity === severity) && (!type || item.type === type) && (!device || item.deviceId === device) && (!status || item.status === status));
+  const preview = selected ?? filtered.find(item => item.id === previewId) ?? filtered[0];
   const deviceName = (id: string) => devices.find(d => d.id === id)?.name ?? id;
+  const open = (id: string) => router.replace(`/incidents?incident=${id}`, {scroll:false});
   return <>
-    <PageHeading title="Incidents" description="Investigate detections, review model signals and track response."/>
+    <PageHeading title="Incidents" description={`${incidents.filter(item => item.status !== "resolved").length} active investigations. Review detections, model signals and response history.`}/>
+    <div className="incident-workspace">
+    <section className="incident-queue" aria-label="Incident queue">
     <div className="filter-bar panel">
       <select aria-label="Severity" value={severity} onChange={e => setSeverity(e.target.value)}><option value="">All severities</option>{severities.map(value => <option key={value} value={value}>{value[0].toUpperCase()+value.slice(1)}</option>)}</select>
       <select aria-label="Incident type" value={type} onChange={e => setType(e.target.value)}><option value="">All types</option>{scenarioNames.map(value => <option key={value}>{value}</option>)}</select>
@@ -82,9 +87,18 @@ function IncidentTable() {
       <span className="result-count mono">{filtered.length} {filtered.length === 1 ? "incident" : "incidents"}</span>
     </div>
     {filtered.length ? <div className="panel table-wrap"><table><thead><tr><th>Detection</th><th>Severity</th><th>Device</th><th>Type</th><th>Detected</th><th>Status</th></tr></thead><tbody>{filtered.map(item => <tr key={item.id}>
-      <td><button className="text-button incident-row" onClick={() => router.replace(`/incidents?incident=${item.id}`, {scroll:false})}><ShieldAlert size={15}/><span><strong>{item.title}</strong><small className="mono">{item.id}</small></span><ArrowUpRight size={13}/></button></td>
+      <td><button className="text-button incident-row" onFocus={() => setPreviewId(item.id)} onPointerEnter={() => setPreviewId(item.id)} onClick={() => open(item.id)}><ShieldAlert size={15}/><span><strong>{item.title}</strong><small className="mono">{item.id}</small></span><ArrowUpRight size={13}/></button></td>
       <td><Badge value={item.severity}/></td><td>{deviceName(item.deviceId)}</td><td>{item.type}</td><td className="mono">{elapsed(item.time,time)}</td><td><Badge value={item.status}/></td>
     </tr>)}</tbody></table></div> : <p className="panel empty">No incidents match these filters.</p>}
+    </section>
+    {preview && <aside className="incident-preview instrument" aria-label="Investigation preview">
+      <div className="incident-flags"><Badge value={preview.severity}/><Badge value={preview.status}/><span>{preview.id}</span></div>
+      <h2>{preview.title}</h2>
+      <p>{preview.summary}</p>
+      <dl className="device-facts"><div><dt>Device</dt><dd>{deviceName(preview.deviceId)}</dd></div><div><dt>Model confidence</dt><dd>{preview.confidence}%</dd></div></dl>
+      <button className="button" onClick={() => open(preview.id)}>View investigation <ArrowUpRight size={15}/></button>
+    </aside>}
+    </div>
     {selected && <IncidentDetail key={selected.id} incident={selected} device={deviceName(selected.deviceId)} close={() => router.replace("/incidents", {scroll:false})}/>}
   </>;
 }

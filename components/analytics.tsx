@@ -40,7 +40,7 @@ export function Analytics() {
   return <>
     <PageHeading title="Analytics" description="Compare detection patterns and live traffic across the device fleet."/>
     <div className="dashboard-grid analytics-grid">
-      <Panel title="Severity trend" subtitle="Detected incidents by time bucket · UTC" icon={<ChartNoAxesCombined size={17}/>}
+      <Panel className="instrument analytics-lead" title="Severity trend" subtitle="Detected incidents by time bucket · UTC" icon={<ChartNoAxesCombined size={17}/>}
         action={<div className="segments" aria-label="Analytics time range">{ranges.map(item => <button key={item.label} aria-pressed={range === item.minutes} onClick={() => setRange(item.minutes)}>{item.label}</button>)}</div>}>
         <div className="trend-legend">{severities.map(severity => <span key={severity}><i style={{background:tones[severity]}}/>{severity}</span>)}</div>
         <div className="analytics-chart"><LineChart data={tracked.buckets} responsive style={{width:"100%",height:"100%"}} margin={{top:9,right:17,bottom:5,left:2}}>

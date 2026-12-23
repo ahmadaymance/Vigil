@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("capture README screenshots", async ({ page }) => {
   test.skip(process.env.VIGIL_SCREENSHOTS !== "1", "README screenshot capture is opt-in");
+  await page.emulateMedia({ reducedMotion:"reduce" });
   await page.goto("/");
   await expect(page.locator(".recharts-area").first()).toBeVisible();
   await page.evaluate(() => document.fonts.ready.then(() => true));

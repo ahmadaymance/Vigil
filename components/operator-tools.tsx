@@ -80,13 +80,13 @@ function beep(context: AudioContext) {
 
 export function OperatorTools() {
   const [modal, setModal] = useState<"search" | "scenarios" | "help" | null>(null);
-  const [light, setLight] = useState(false);
+  const [light, setLight] = useState(true);
   const [sound, setSound] = useState(false);
   const [notice, setNotice] = useState<Incident | null>(null);
   const audio = useRef<AudioContext | null>(null);
   const router = useRouter();
   useEffect(() => {
-    const preferred = localStorage.getItem("vigil-theme") === "light";
+    const preferred = localStorage.getItem("vigil-theme") !== "dark";
     setLight(preferred);
     document.documentElement.dataset.theme = preferred ? "light" : "dark";
     setSound(localStorage.getItem("vigil-sound") === "on");

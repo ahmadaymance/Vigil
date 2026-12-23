@@ -26,12 +26,12 @@ test("all four scenarios emit incidents, alerts and analytics", async ({ page })
 test("mobile theme and sound persist, search and shortcuts navigate", async ({ page }) => {
   await page.setViewportSize({ width:390, height:844 });
   await page.goto("/");
-  await page.getByRole("button", { name:"Switch to light theme" }).click();
-  await expect(page.locator("html")).toHaveAttribute("data-theme","light");
+  await page.getByRole("button", { name:"Switch to dark theme" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
   await page.getByRole("button", { name:"Alert sound" }).click();
   await expect(page.getByRole("button", { name:"Alert sound" })).toHaveAttribute("aria-pressed","true");
   await page.reload();
-  await expect(page.locator("html")).toHaveAttribute("data-theme","light");
+  await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
   await expect(page.getByRole("button", { name:"Alert sound" })).toHaveAttribute("aria-pressed","true");
   await page.keyboard.press("Control+k");
   const search = page.getByLabel("Search pages, devices and incidents");

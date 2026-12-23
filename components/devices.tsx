@@ -20,7 +20,7 @@ function Inventory() {
     `${d.name} ${d.ip} ${d.mac} ${d.segment} ${d.kind}`.toLowerCase().includes(query.trim().toLowerCase()));
   const inspect = (id: string) => router.replace(`/devices?device=${id}`, { scroll:false });
   return <>
-    <PageHeading title="Devices" description="Find, inspect and compare devices monitored by the edge sensor."/>
+    <PageHeading title="Devices" description={`${devices.length} monitored devices across ${new Set(devices.map(device => device.segment)).size} network segments.`}/>
     <div className="filter-bar panel">
       <label className="field-search"><Search size={16}/><input aria-label="Find devices" placeholder="Search hostname, IP or MAC" value={query} onChange={event => setQuery(event.target.value)}/></label>
       <select aria-label="Device status" value={status} onChange={event => setStatus(event.target.value)}><option value="all">All statuses</option><option value="online">Online</option><option value="at-risk">At risk</option><option value="offline">Offline</option></select>

@@ -29,7 +29,7 @@ export function Topology() {
       <button className="button" onClick={() => setPaused(!paused)}>{paused ? <Play size={15}/> : <Pause size={15}/>} {paused ? "Resume packet flow" : "Pause packet flow"}</button>
     </PageHeading>
     <div className="topology-layout">
-      <Panel title="Network graph" subtitle={`${devices.length} nodes · ${links.length} links`} icon={<Network size={17}/>} action={<select aria-label="Topology segment" value={segment} onChange={event => setSegment(event.target.value)}>{availableZones.map(zone => <option key={zone}>{zone}</option>)}</select>}>
+      <Panel className="instrument topology-graph" title="Network graph" subtitle={`${devices.length} nodes · ${links.length} links`} icon={<Network size={17}/>} action={<select aria-label="Topology segment" value={segment} onChange={event => setSegment(event.target.value)}>{availableZones.map(zone => <option key={zone}>{zone}</option>)}</select>}>
         <div className={`topology-stage ${paused ? "flow-paused" : ""}`}>
           <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
             {links.map(({source,target},i) => {
@@ -57,7 +57,7 @@ export function Topology() {
         </div>
         <div className="graph-legend"><Badge value="online"/><Badge value="at-risk"/><Badge value="offline"/><span>{paused ? "Packets paused" : "Packet flow active"}</span></div>
       </Panel>
-      <Panel title="Device inspector" subtitle="Select a node to inspect its telemetry" icon={<Radio size={17}/>}>
+      <Panel className="topology-inspector" title="Device inspector" subtitle="Select a node to inspect its telemetry" icon={<Radio size={17}/>}>
         {device ? <DeviceDetail device={device} time={time}/> : <p className="empty">Select a device.</p>}
         <Link className="panel-foot" href={device ? `/devices?device=${device.id}` : "/devices"}>Open device inventory <ArrowUpRight size={15}/></Link>
       </Panel>

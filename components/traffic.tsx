@@ -12,7 +12,7 @@ export function Traffic({ points }: { points: Point[] }) {
   const [minutes, setMinutes] = useState<number>(30);
   const latest = points.at(-1)!;
   const data = useMemo(() => points.filter(point => point.time >= latest.time - minutes * 60000), [points, minutes, latest.time]);
-  return <Panel title="Live traffic" subtitle="Aggregate throughput across all segments" icon={<Activity size={18}/>} action={<div className="segments" aria-label="Traffic window">{windows.map(window => <button key={window} aria-pressed={minutes === window} onClick={() => setMinutes(window)}>{window}m</button>)}</div>}>
+  return <Panel className="instrument" title="Live traffic" subtitle="Aggregate throughput across all segments" icon={<Activity size={18}/>} action={<div className="segments" aria-label="Traffic window">{windows.map(window => <button key={window} aria-pressed={minutes === window} onClick={() => setMinutes(window)}>{window}m</button>)}</div>}>
     <div className="chart-meta"><span><i/> Inbound</span><span><i/> Outbound</span><span>Mbps</span></div>
     <div className="traffic-chart">
       <AreaChart data={data} responsive style={{ width:"100%", height:"100%" }} margin={{ top: 8, right: 14, bottom: 1, left: 0 }}>

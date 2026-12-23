@@ -21,8 +21,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
       <header className="masthead">
         <div className="mast-primary">
           <Link href="/" className="brand">
-            <span className="brand-mark"><ScanLine size={19} strokeWidth={1.8}/></span>
             <span>Vigil</span>
+            <span className="brand-mark"><ScanLine size={20} strokeWidth={1.8}/></span>
           </Link>
           <div className="mast-context"><strong>Security operations</strong><span>IoTGuard network</span></div>
           <div className="mast-tools"><OperatorTools/></div>
@@ -35,7 +35,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
         </div>
       </header>
       <main id="main" tabIndex={-1}>
-        <div key={pathname} className="route-content">{children}</div>
+        <div key={pathname} className="route-content" data-view={pathname}>{children}</div>
       </main>
       <footer className="site-foot"><span>Vigil / IoTGuard</span><span>{demo ? "Synthetic telemetry" : "IoTGuard telemetry"} • UTC</span></footer>
     </div>
