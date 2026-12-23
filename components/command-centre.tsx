@@ -1,6 +1,7 @@
 "use client";
 
 import { Activity, ArrowDownLeft, ArrowUpRight, AudioLines, Globe2, Radar, Server, ShieldAlert } from "lucide-react";
+import Link from "next/link";
 import { useTelemetry } from "./telemetry";
 import { Badge, Live, PageHeading, Panel, Sparkline } from "./ui";
 import { Traffic } from "./traffic";
@@ -32,7 +33,7 @@ export function CommandCentre() {
         <ul className="activity-list">{(["online", "at-risk", "offline"] as const).map(status => {
           const count = devices.filter(d => d.status === status).length;
           return <li key={status}><Badge value={status}/><div className={`health-bar ${status}`}><span style={{width:`${count / devices.length * 100}%`}}/></div><strong className="mono">{count}</strong></li>;
-        })}</ul><div className="panel-foot"><span>{devices.length} monitored devices</span><ArrowUpRight size={14}/></div>
+        })}</ul><Link className="panel-foot" href="/devices"><span>View {devices.length} monitored devices</span><ArrowUpRight size={14}/></Link>
       </Panel>
     </div>
   </>;

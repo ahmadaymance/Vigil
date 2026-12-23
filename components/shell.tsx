@@ -8,9 +8,6 @@ import { useTelemetry } from "./telemetry";
 import { Live } from "./ui";
 import { clock } from "@/lib/format";
 
-const navigation = [
-  { href: "/", label: "Command Centre", icon: Activity },
-];
 export const futureNavigation = {
   topology: { href: "/topology", label: "Topology", icon: Network },
   devices: { href: "/devices", label: "Devices", icon: Boxes },
@@ -18,6 +15,11 @@ export const futureNavigation = {
   analytics: { href: "/analytics", label: "Analytics", icon: ChartNoAxesCombined },
   feed: { href: "/live-feed", label: "Live Feed", icon: Terminal },
 };
+const navigation = [
+  { href: "/", label: "Command Centre", icon: Activity },
+  futureNavigation.topology,
+  futureNavigation.devices,
+];
 
 export function Shell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
