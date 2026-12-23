@@ -1,8 +1,8 @@
-# Vigilith
+# Vigil
 
-Vigil is the repository for **Vigilith**, the security operations centre for IoTGuard. It gives operators a live view of the network, device risk, detections and incident response. The browser demo starts with synthetic telemetry and works without a backend.
+**Vigil** is the security operations centre for IoTGuard. It gives operators a live view of the network, device risk, detections and incident response. The browser demo starts with synthetic telemetry and works without a backend.
 
-IoTGuard handles detection with Raspberry Pi edge capture, Suricata, LightGBM, Isolation Forest and SHAP. SubnetLab models network design and configuration. Vigilith turns detection output into an operator workflow. Aureum and the portfolio serve their own product and career audiences.
+IoTGuard handles detection with Raspberry Pi edge capture, Suricata, LightGBM, Isolation Forest and SHAP. SubnetLab models network design and configuration. Vigil turns detection output into an operator workflow. Aureum and the portfolio serve their own product and career audiences.
 
 Built by Ahmad Ayman Ismail, a Computer Engineer focused on networks, network security and full-stack development. Studied the full CCNA curriculum. Exam pending.
 

@@ -7,7 +7,7 @@ import { Shell } from "@/components/shell";
 import { TelemetryProvider } from "@/components/telemetry";
 
 export const metadata: Metadata = {
-  title: { default: "Vigilith | IoTGuard Operations", template: "%s | Vigilith" },
+  title: { default: "Vigil | IoTGuard Operations", template: "%s | Vigil" },
   description: "A live security operations console for IoTGuard telemetry and incident triage.",
 };
 
